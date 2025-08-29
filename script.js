@@ -310,10 +310,10 @@ const neighborhoods = {
                 hours: "일~목 18:00~00:00, 금~토 17:00~00:00"
             },
             {
-                name: "Big Spender",
+                name: "큰손",
                 icon: "💰",
                 comment: "범계역의 새로운 핫플레이스로 주목받는 곳입니다. 독특한 인테리어와 분위기로 젊은 층에게 인기가 많으며, 특별한 모임이나 데이트 장소로 적합합니다.",
-                naverUrl: "https://map.naver.com/p/search/Big Spender 범계",
+                naverUrl: "https://map.naver.com/p/search/큰손 범계",
                 hours: "정보 없음"
             }
         ],
