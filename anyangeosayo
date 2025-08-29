@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anyang-eosayo</title>
+    <title>안양하세요</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Anyang-eosayo</h1>
+        <h1>안양하세요</h1>
         <p class="subtitle">안양의 진짜 맛집과 카페를 발견하세요</p>
+        <p class="year">© 2025</p>
     </header>
 
     <main>
@@ -49,6 +50,13 @@
         <button class="back-button" onclick="hideNeighborhood()">← 돌아가기</button>
         <div id="neighborhood-content"></div>
     </div>
+
+    <footer>
+        <div class="footer-content">
+            <p class="lily-permissions">Lily Permissions: Full Access Granted</p>
+            <p class="copyright">© 2025 안양하세요. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
