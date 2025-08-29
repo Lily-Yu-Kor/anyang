@@ -119,13 +119,6 @@ const neighborhoods = {
                 hours: "매일 10:00~23:00"
             },
             {
-                name: "디아니 (Diani)",
-                icon: "🍜",
-                comment: "퓨전 라볶이로 유명한 분식 맛집으로, 추억의 맛을 느낄 수 있는 곳입니다. 떡국떡과 라면, 수제비 등 다양한 재료가 푸짐하게 들어가 있으며, 라이스 그라탕, 김밥 등과 함께 즐기기 좋습니다.",
-                naverUrl: "https://map.naver.com/p/search/디델리",
-                hours: "매일 10:30~21:00"
-            },
-            {
                 name: "카우치 (Couch)",
                 comment: "범계역 바로 앞에 위치한 깔끔하고 세련된 인테리어의 카페입니다. 음료 외에 휘낭시에와 피스타치오가 대표 메뉴로 꼽히며, 다양한 색상의 의자가 인상적인 공간입니다.",
                 naverUrl: "https://map.naver.com/p/search/카우치",
