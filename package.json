@@ -1,0 +1,13 @@
+{
+  "name": "anyang-haseyo",
+  "version": "1.0.0",
+  "description": "안양하세요 - 안양의 진짜 맛집과 카페 가이드",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "keywords": ["anyang", "restaurant", "cafe", "guide"],
+  "author": "Lily",
+  "license": "MIT"
+}
