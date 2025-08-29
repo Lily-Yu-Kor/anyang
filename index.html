@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안양하세요</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>안양하세요</h1>
+        <p class="subtitle">안양의 진짜 맛집과 카페를 발견하세요</p>
+        <p class="year">© 2025</p>
+    </header>
+
+    <main>
+        <div class="neighborhood-grid">
+            <div class="neighborhood-card" onclick="showNeighborhood('beomgye')">
+                <h2>범계역 (평촌)</h2>
+                <p>상업의 중심지, 번잡함 속 숨겨진 진주</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('academy')">
+                <h2>평촌 학원가</h2>
+                <p>가성비와 퀄리티가 만나는 학생 중심지</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('dongpyeon')">
+                <h2>동편마을</h2>
+                <p>유럽풍 카페거리, 여유로운 미식의 공간</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('baegun')">
+                <h2>백운호수</h2>
+                <p>자연 속 힐링, 가족 모임의 명소</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('ilbangga')">
+                <h2>안양일번가</h2>
+                <p>안양의 클래식한 중심, 오래된 맛의 보고</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('daengridan')">
+                <h2>댕리단길</h2>
+                <p>새롭게 떠오르는 트렌드 거리</p>
+            </div>
+            <div class="neighborhood-card" onclick="showNeighborhood('artpark')">
+                <h2>안양예술공원</h2>
+                <p>자연 속 식도락, 계곡과 함께하는 힐링</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="neighborhood-detail" class="neighborhood-detail hidden">
+        <button class="back-button" onclick="hideNeighborhood()">← 돌아가기</button>
+        <div id="neighborhood-content"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p class="lily-permissions">Lily Permissions: Full Access Granted</p>
+            <p class="copyright">© 2025 안양하세요. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
