@@ -1,3 +1,210 @@
+// User authentication and favorites management
+let currentUser = null;
+let favorites = [];
+
+// Initialize app
+document.addEventListener('DOMContentLoaded', function() {
+    checkLoginStatus();
+    setupEventListeners();
+});
+
+function setupEventListeners() {
+    document.getElementById('login-btn').addEventListener('click', showAuthModal);
+    document.getElementById('signup-btn').addEventListener('click', () => {
+        showAuthModal();
+        showSignup();
+    });
+    document.getElementById('logout-btn').addEventListener('click', logout);
+}
+
+function checkLoginStatus() {
+    const savedUser = localStorage.getItem('anyangUser');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showUserSection();
+        loadFavorites();
+    }
+}
+
+function showUserSection() {
+    document.getElementById('login-section').classList.add('hidden');
+    document.getElementById('user-section').classList.remove('hidden');
+    document.getElementById('welcome-msg').textContent = `${currentUser.name}님 환영합니다!`;
+    document.getElementById('favorites-tab').style.display = 'block';
+}
+
+function hideUserSection() {
+    document.getElementById('login-section').classList.remove('hidden');
+    document.getElementById('user-section').classList.add('hidden');
+    document.getElementById('favorites-tab').style.display = 'none';
+}
+
+function showAuthModal() {
+    document.getElementById('auth-modal').classList.remove('hidden');
+    showLogin();
+}
+
+function hideAuthModal() {
+    document.getElementById('auth-modal').classList.add('hidden');
+}
+
+function showLogin() {
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('signup-form').classList.add('hidden');
+}
+
+function showSignup() {
+    document.getElementById('login-form').classList.add('hidden');
+    document.getElementById('signup-form').classList.remove('hidden');
+}
+
+function login() {
+    const userId = document.getElementById('login-id').value;
+    const password = document.getElementById('login-password').value;
+    
+    if (!userId || !password) {
+        alert('아이디와 비밀번호를 입력해주세요.');
+        return;
+    }
+    
+    // Simple authentication (in real app, this would be server-side)
+    const savedUsers = JSON.parse(localStorage.getItem('anyangUsers') || '[]');
+    const user = savedUsers.find(u => u.userId === userId && u.password === password);
+    
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('anyangUser', JSON.stringify(user));
+        showUserSection();
+        loadFavorites();
+        hideAuthModal();
+        alert('로그인 성공!');
+    } else {
+        alert('이메일 또는 비밀번호가 잘못되었습니다.');
+    }
+}
+
+function signup() {
+    const name = document.getElementById('signup-name').value;
+    const userId = document.getElementById('signup-id').value;
+    const password = document.getElementById('signup-password').value;
+    
+    if (!name || !userId || !password) {
+        alert('모든 필드를 입력해주세요.');
+        return;
+    }
+    
+    const savedUsers = JSON.parse(localStorage.getItem('anyangUsers') || '[]');
+    
+    if (savedUsers.find(u => u.userId === userId)) {
+        alert('이미 가입된 아이디입니다.');
+        return;
+    }
+    
+    const newUser = { name, userId, password };
+    savedUsers.push(newUser);
+    localStorage.setItem('anyangUsers', JSON.stringify(savedUsers));
+    
+    alert('회원가입 성공! 로그인해주세요.');
+    showLogin();
+}
+
+function logout() {
+    currentUser = null;
+    favorites = [];
+    localStorage.removeItem('anyangUser');
+    document.getElementById('welcome-msg').textContent = '';
+    hideUserSection();
+    showMainTab('neighborhoods');
+    alert('로그아웃되었습니다.');
+}
+
+function toggleFavorite(restaurantId, neighborhoodKey, isRestaurant) {
+    if (!currentUser) {
+        alert('즐겨찾기는 로그인 후 이용할 수 있습니다.');
+        return;
+    }
+    
+    const favoriteKey = `${neighborhoodKey}-${isRestaurant ? 'restaurant' : 'cafe'}-${restaurantId}`;
+    const starElement = document.querySelector(`[data-favorite="${favoriteKey}"]`);
+    
+    if (favorites.includes(favoriteKey)) {
+        favorites.splice(favorites.indexOf(favoriteKey), 1);
+        starElement.classList.remove('favorited');
+        starElement.textContent = '☆';
+    } else {
+        favorites.push(favoriteKey);
+        starElement.classList.add('favorited');
+        starElement.textContent = '⭐';
+    }
+    
+    saveFavorites();
+    updateFavoritesList();
+}
+
+function saveFavorites() {
+    if (currentUser) {
+        localStorage.setItem(`favorites-${currentUser.userId}`, JSON.stringify(favorites));
+    }
+}
+
+function loadFavorites() {
+    if (currentUser) {
+        favorites = JSON.parse(localStorage.getItem(`favorites-${currentUser.userId}`) || '[]');
+        updateFavoritesList();
+    }
+}
+
+function updateFavoritesList() {
+    const container = document.getElementById('saved-restaurants');
+    
+    if (favorites.length === 0) {
+        container.innerHTML = '<p class="no-favorites">저장된 맛집이 없습니다. 별 아이콘을 클릭해서 맛집을 저장해보세요!</p>';
+        return;
+    }
+    
+    let favoritesHtml = '';
+    favorites.forEach(favoriteKey => {
+        const [neighborhoodKey, type, restaurantId] = favoriteKey.split('-');
+        const neighborhood = neighborhoods[neighborhoodKey];
+        const items = type === 'restaurant' ? neighborhood.restaurants : neighborhood.cafes;
+        const item = items[parseInt(restaurantId)];
+        
+        if (item) {
+            favoritesHtml += `
+                <div class="restaurant-card">
+                    <div class="restaurant-name">${item.icon || (type === 'restaurant' ? '🍽️' : '☕')} ${item.name}</div>
+                    <div class="restaurant-comment">${item.comment}</div>
+                    <div class="restaurant-meta">
+                        <span class="neighborhood-tag">${neighborhood.name}</span>
+                        <a href="${item.naverUrl}" target="_blank">네이버 지도</a>
+                        <span class="hours">${item.hours}</span>
+                    </div>
+                </div>
+            `;
+        }
+    });
+    
+    container.innerHTML = favoritesHtml;
+}
+
+function showMainTab(tab) {
+    document.querySelectorAll('.main-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.querySelectorAll('.main-tab').forEach(button => {
+        button.classList.remove('active');
+    });
+    
+    if (tab === 'neighborhoods') {
+        document.getElementById('neighborhoods-content').classList.add('active');
+        document.querySelector('.main-tab').classList.add('active');
+    } else if (tab === 'favorites') {
+        document.getElementById('favorites-content').classList.add('active');
+        document.getElementById('favorites-tab').classList.add('active');
+        updateFavoritesList();
+    }
+}
+
 // Restaurant and cafe data organized by neighborhood
 const neighborhoods = {
     beomgye: {
@@ -101,6 +308,13 @@ const neighborhoods = {
                 comment: "분위기 있게 한 잔 하고 싶은 날 방문하기 좋은 이자카야입니다. 숙성 사시미를 비롯해 육해공 다양한 메뉴가 준비되어 있으며, 아늑하고 편안한 분위기가 데이트 장소로 적합합니다.",
                 naverUrl: "https://map.naver.com/p/search/오루카",
                 hours: "일~목 18:00~00:00, 금~토 17:00~00:00"
+            },
+            {
+                name: "Big Spender",
+                icon: "💰",
+                comment: "범계역의 새로운 핫플레이스로 주목받는 곳입니다. 독특한 인테리어와 분위기로 젊은 층에게 인기가 많으며, 특별한 모임이나 데이트 장소로 적합합니다.",
+                naverUrl: "https://map.naver.com/p/search/Big Spender 범계",
+                hours: "정보 없음"
             }
         ],
         cafes: [
@@ -684,9 +898,12 @@ function showNeighborhood(key) {
         
         <div id="restaurants-${key}" class="tab-content active">
             <div class="restaurant-grid">
-                ${neighborhood.restaurants.map(restaurant => `
+                ${neighborhood.restaurants.map((restaurant, index) => `
                     <div class="restaurant-card">
-                        <div class="restaurant-name">${restaurant.icon || '🍽️'} ${restaurant.name}</div>
+                        <div class="restaurant-name">
+                            ${restaurant.icon || '🍽️'} ${restaurant.name}
+                            <span class="star-icon" data-favorite="${key}-restaurant-${index}" onclick="toggleFavorite(${index}, '${key}', true)">☆</span>
+                        </div>
                         <div class="restaurant-comment">${restaurant.comment}</div>
                         <div class="restaurant-meta">
                             <a href="${restaurant.naverUrl}" target="_blank">네이버 지도</a>
@@ -699,9 +916,12 @@ function showNeighborhood(key) {
         
         <div id="cafes-${key}" class="tab-content">
             <div class="restaurant-grid">
-                ${neighborhood.cafes.map(cafe => `
+                ${neighborhood.cafes.map((cafe, index) => `
                     <div class="restaurant-card">
-                        <div class="restaurant-name">${cafe.icon || '☕'} ${cafe.name}</div>
+                        <div class="restaurant-name">
+                            ${cafe.icon || '☕'} ${cafe.name}
+                            <span class="star-icon" data-favorite="${key}-cafe-${index}" onclick="toggleFavorite(${index}, '${key}', false)">☆</span>
+                        </div>
                         <div class="restaurant-comment">${cafe.comment}</div>
                         <div class="restaurant-meta">
                             <a href="${cafe.naverUrl}" target="_blank">네이버 지도</a>
@@ -714,6 +934,19 @@ function showNeighborhood(key) {
     `;
 
     document.getElementById('neighborhood-detail').classList.remove('hidden');
+    updateStarStates();
+}
+
+function updateStarStates() {
+    if (!currentUser) return;
+    
+    favorites.forEach(favoriteKey => {
+        const starElement = document.querySelector(`[data-favorite="${favoriteKey}"]`);
+        if (starElement) {
+            starElement.classList.add('favorited');
+            starElement.textContent = '⭐';
+        }
+    });
 }
 
 function hideNeighborhood() {

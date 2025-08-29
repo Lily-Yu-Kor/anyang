@@ -8,46 +8,98 @@
 </head>
 <body>
     <header>
+        <div class="auth-section">
+            <div id="login-section" class="login-section">
+                <button id="login-btn" class="auth-btn">로그인</button>
+                <button id="signup-btn" class="auth-btn">회원가입</button>
+            </div>
+            <div id="user-section" class="user-section hidden">
+                <span id="welcome-msg" class="welcome-msg"></span>
+                <button id="logout-btn" class="auth-btn">로그아웃</button>
+            </div>
+        </div>
         <h1>🍽️ 안양하세요 🌟</h1>
         <p class="subtitle">안양의 진짜 맛집과 카페를 발견하세요</p>
     </header>
 
     <main>
-        <div class="neighborhood-grid">
-            <div class="neighborhood-card" onclick="showNeighborhood('beomgye')">
-                <h2>범계역 (평촌)</h2>
-                <p>상업의 중심지, 번잡함 속 숨겨진 진주</p>
+        <div class="main-tabs">
+            <button class="main-tab active" onclick="showMainTab('neighborhoods')">동네별 탐색</button>
+            <button class="main-tab" id="favorites-tab" onclick="showMainTab('favorites')" style="display:none;">⭐ 내가 저장한 맛집</button>
+        </div>
+
+        <div id="neighborhoods-content" class="main-content active">
+            <div class="neighborhood-grid">
+                <div class="neighborhood-card" onclick="showNeighborhood('beomgye')">
+                    <h2>범계역 (평촌)</h2>
+                    <p>상업의 중심지, 번잡함 속 숨겨진 진주</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('academy')">
+                    <h2>평촌 학원가</h2>
+                    <p>가성비와 퀄리티가 만나는 학생 중심지</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('dongpyeon')">
+                    <h2>동편마을</h2>
+                    <p>유럽풍 카페거리, 여유로운 미식의 공간</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('baegun')">
+                    <h2>백운호수</h2>
+                    <p>자연 속 힐링, 가족 모임의 명소</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('ilbangga')">
+                    <h2>안양일번가</h2>
+                    <p>안양의 클래식한 중심, 오래된 맛의 보고</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('daengridan')">
+                    <h2>댕리단길</h2>
+                    <p>새롭게 떠오르는 트렌드 거리</p>
+                </div>
+                <div class="neighborhood-card" onclick="showNeighborhood('artpark')">
+                    <h2>안양예술공원</h2>
+                    <p>자연 속 식도락, 계곡과 함께하는 힐링</p>
+                </div>
             </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('academy')">
-                <h2>평촌 학원가</h2>
-                <p>가성비와 퀄리티가 만나는 학생 중심지</p>
+        </div>
+
+        <div id="favorites-content" class="main-content">
+            <div class="favorites-container">
+                <h2>⭐ 내가 저장한 맛집</h2>
+                <div id="saved-restaurants" class="restaurant-grid">
+                    <p class="no-favorites">저장된 맛집이 없습니다. 로그인 후 별 아이콘을 클릭해서 맛집을 저장해보세요!</p>
+                </div>
             </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('dongpyeon')">
-                <h2>동편마을</h2>
-                <p>유럽풍 카페거리, 여유로운 미식의 공간</p>
-            </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('baegun')">
-                <h2>백운호수</h2>
-                <p>자연 속 힐링, 가족 모임의 명소</p>
-            </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('ilbangga')">
-                <h2>안양일번가</h2>
-                <p>안양의 클래식한 중심, 오래된 맛의 보고</p>
-            </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('daengridan')">
-                <h2>댕리단길</h2>
-                <p>새롭게 떠오르는 트렌드 거리</p>
-            </div>
-            <div class="neighborhood-card" onclick="showNeighborhood('artpark')">
-                <h2>안양예술공원</h2>
-                <p>자연 속 식도락, 계곡과 함께하는 힐링</p>
-            </div>
+        </div>
+
+        <div class="disclaimer">
+            <p>⚠️ 일부 정보는 부정확하거나 식당 사정에 따라 변경될 수 있습니다. 식당 공식 사이트를 확인해 주세요.</p>
         </div>
     </main>
 
     <div id="neighborhood-detail" class="neighborhood-detail hidden">
         <button class="back-button" onclick="hideNeighborhood()">← 돌아가기</button>
         <div id="neighborhood-content"></div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="hideAuthModal()">&times;</span>
+            <div id="login-form" class="auth-form">
+                <h2>로그인</h2>
+                <input type="text" id="login-id" placeholder="아이디" required>
+                <input type="password" id="login-password" placeholder="비밀번호" required>
+                <button onclick="login()" class="submit-btn">로그인</button>
+                <p class="switch-form">계정이 없으신가요? <a href="#" onclick="showSignup()">회원가입</a></p>
+            </div>
+            <div id="signup-form" class="auth-form hidden">
+                <h2>회원가입</h2>
+                <input type="text" id="signup-name" placeholder="이름" required>
+                <input type="text" id="signup-id" placeholder="아이디" required>
+                <input type="password" id="signup-password" placeholder="비밀번호" required>
+                <button onclick="signup()" class="submit-btn">회원가입</button>
+                <p class="switch-form">이미 계정이 있으신가요? <a href="#" onclick="showLogin()">로그인</a></p>
+            </div>
+        </div>
     </div>
 
     <footer>
